@@ -2,6 +2,14 @@
 
 This thin repository records **Web selection and host-specific validation only**. `Skill-General/skills/<id>/**` remains the sole maintained Skill package source. `SyuanTsai-AI-Instructions` Standard, Catalog, source pins and Lock remain the sole source of selection, compatibility, source commits and release policy. This repository contains no `SKILL.md`, source package, copied policy or independently editable source pin.
 
+## Web conversion portfolio
+
+This is the single ChatGPT Web Consumer control repository for the four source projects selected by the central candidate Catalog: `Skill-General`, `Skill-Code-Collaboration`, `Skill-Knowledge-Content` and `Skill-Atlassian-Ecosystem`. Those source projects already have their own GitHub repositories and remain responsible for Skill content. Do not create a second Consumer repository per source project.
+
+`catalog/web-skill-candidates.json` records the 12 active Web acceptance candidates and their observed status. It is a host-capability inventory, not proof that `platforms: any` makes a Skill usable in Web. Each Skill remains `not-tested` until its loader, complete resources, required connector or repository access, core workflow and installed projection have evidence. `plan-production-change` is the first observed planning PoC and still has an installed-projection mismatch.
+
+`Skill-Darktide-Translate` is outside this Web portfolio: the central Web candidate does not select it, and its game/filesystem workflow is local. Its separate repository-standard migration ticket is not a Web conversion task. The removed `search-with-felo` entry is also excluded.
+
 The first actual Web install exposed a necessary projection check. ChatGPT Web lists `plan-production-change` as installed under Skill ID `6aa9f3522254819192e2c2b21d3f80c4`, and a [Work plan](https://chatgpt.com/c/6aa9f4ba-d3f8-83e9-af92-1d9d23753a44) selected that ID and read the authorized GitHub repository at fixed refs. A Web download preserved the canonical `SKILL.md` raw SHA-256, but its `agents/openai.yaml` differs from source and its export adds `assets/icon.svg`. The transfer/import/edit steps were not directly observed, so the cause of the difference is unproven. Source package bytes and installed export bytes are **not identical**. A Web-specific validation layer is warranted; merely reading a fixed GitHub ref or looking at the installed UI cannot establish full package Pin consistency.
 
 `catalog/web-selection.candidate.json` references one **local, unmerged** central Catalog/Lock candidate and the observed Web Skill ID. It is an exploratory selection, not a production Pin. Central production remains at its current v1 Lock; SYP-221 must wait for SYP-155–159 source migration, gates and approvals. A publishable selection must be rebuilt from a later approved **merged** central full SHA and the source revisions resolved by that Lock. This repository must not turn `117fa5c` into a release authority.
