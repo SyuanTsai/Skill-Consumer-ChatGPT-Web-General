@@ -18,7 +18,30 @@
   },
   "evidence": {
     "sourceInputZipSha256": "6d54249d464a64116570b997409839bbc96ee56be60d1c258375269a5c24143a",
-    "installedExportZipSha256": "7cd7345dbf9c34575ebd9704d03f3347f713a142be0d8b3eafb141fa134bcf80",
-    "webConversation": "https://chatgpt.com/c/6aa9f4ba-d3f8-83e9-af92-1d9d23753a44"
+    "uploadArtifactZipSha256": "6d54249d464a64116570b997409839bbc96ee56be60d1c258375269a5c24143a",
+    "installedExportZipSha256": "0a5666dc8bdb87c08749c40ddd3bea7e6f507c52e4e3ff5974a1b32ac2052f7c",
+    "installedExportBaselineZipSha256": "7cd7345dbf9c34575ebd9704d03f3347f713a142be0d8b3eafb141fa134bcf80",
+    "installedUpdatedAfterReloadZipSha256": "2c53b4f7504a99af790be2ef3546bc3719e7f2507ac3d7017983924191ec557d",
+    "sourcePackageContentSha256": "668b073d5e957bf48a82acfb4908cf651656ca405a3bacfa4222aee30811bb59",
+    "installedExportContentSha256": "9645f86875470fe1037a18ef0bd7e0446e014f520da1c9d1a6d3e2a41ce8f451",
+    "uploadAttemptCount": 7,
+    "uploadTransferObserved": true,
+    "fileUrlAccessEnabledByUser": true,
+    "manualNativePickerPending": false,
+    "installedUpdatedZipSha256": "2c53b4f7504a99af790be2ef3546bc3719e7f2507ac3d7017983924191ec557d",
+    "installedRollbackZipSha256": "0a5666dc8bdb87c08749c40ddd3bea7e6f507c52e4e3ff5974a1b32ac2052f7c",
+    "hostUpdatePass": true,
+    "hostReloadReadBackPass": true,
+    "hostRollbackAttempted": true,
+    "hostRollbackReplacePass": true,
+    "hostRollbackReloadPass": true,
+    "hostRollbackReadBackPass": true,
+    "hostRollbackBaselineRestored": false,
+    "hostRollbackPass": false,
+    "skillMdRawMatch": true,
+    "exactInstalledResourceMatch": false,
+    "webProjectionPinPass": false,
+    "webConversation": "https://chatgpt.com/c/6aaa3e72-285c-83ee-90ef-69a32d9f3992",
+    "pilotRecord": "evidence/SYP-166-single-pilot-20260916.json"
   }
 }
