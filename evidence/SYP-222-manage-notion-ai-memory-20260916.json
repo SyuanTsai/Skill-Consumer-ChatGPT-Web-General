@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "issue": "SYP-222",
+  "skillId": "manage-notion-ai-memory",
+  "recordedAt": "2026-09-16T17:00:48+08:00",
+  "historyAuthority": "git-commit-and-central-lock",
+  "authority": {
+    "centralCandidateCommit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+    "sourceCommit": "e3c8f3d9eb6676eda904c2b14f5e5f4b64c80df6",
+    "candidateOnly": true,
+    "merged": false,
+    "productionClaimAllowed": false
+  },
+  "webReceipt": {
+    "webSkillId": "6aaa5a02a79c81919e977ddf3957e319",
+    "sourceZipSha256": "bc09966e4e24da3958fda2f32ef96511afffd5dc1952b1950cac6f1ee668c82b",
+    "sourceContentSha256": "7469047b9e259851af3a6cb90ce20db65d6a72d78ea3f0550d9fd29bf02984b8",
+    "installedExportZipSha256": "a5ac28dbd93fd807232f6f1435f6d542c20077ab75ca3ced778b713bb87d4774",
+    "installedExportContentSha256": "4067611912cf01b8c0912e16724ec3ec90b0015ad34b8559ecb418982c301560",
+    "skillMdRawMatch": true,
+    "referencesRawMatch": true,
+    "reloadReadBackPass": true,
+    "projectionContractMatch": true
+  },
+  "handoff": {
+    "workspaceId": "cdbc0f1c-e7df-815f-b13b-000357de46d6",
+    "workspaceName": "蔡 秉軒的空間",
+    "handoffsDataSource": "collection://9d05a43c-f344-4b35-8a00-8377c27dab53",
+    "changesDataSource": "collection://173baa41-8b87-4069-b774-e22f16409d09",
+    "taskKey": "jira:SYP-160",
+    "mainHandoffPageId": "3ddc0f1c-e7df-81c4-8c38-fefa9340e26a",
+    "changePageId": "3ddc0f1c-e7df-8152-b775-d09ef33d49e8",
+    "uniqueTaskKeyCount": 1,
+    "workspaceAndSchemaValidated": true,
+    "initialWriteReadBackPass": true,
+    "resumeReadPass": true,
+    "fieldLevelChangeWritePass": true,
+    "mainMergeReadBackPass": true,
+    "changeMarkedMerged": true,
+    "lifecycle": "Active",
+    "workState": "Running"
+  },
+  "releaseNegative": {
+    "blocked": true,
+    "reason": "Release blocked: central authority is an unmerged candidate."
+  }
+}

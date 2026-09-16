@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "issue": "SYP-222",
+  "recordedAt": "2026-09-16T17:00:48+08:00",
+  "historyAuthority": "git-commit-and-central-lock",
+  "uiVersionHistoryRequired": false,
+  "authority": {
+    "centralCandidateCommit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+    "sourceCommit": "e3c8f3d9eb6676eda904c2b14f5e5f4b64c80df6",
+    "candidateOnly": true,
+    "merged": false,
+    "productionClaimAllowed": false,
+    "formalProductionIssue": "SYP-221"
+  },
+  "skills": [
+    {
+      "skillId": "verify-data-access-performance",
+      "sourcePath": "skills/verify-data-access-performance",
+      "webSkillId": "6aaa594f35fc8191b8085fd868c2bf31",
+      "sourceZipSha256": "d2c14b76820b8722cafe6966426accd428de5fa1a19fa28faed941d33da45af5",
+      "sourceContentSha256": "23c4d2eda7d1b11e2180a8f085fa44103fcc3f9a136c3b0e5a776efece3ce045",
+      "installedExportZipSha256": "a3e7611f48258af2c0db5162cfcd295f95c65ea2abc58d3c5689903698c04e5b",
+      "installedExportContentSha256": "d901264e2d867cbc31f07b4f68f8b00c735368b1099e53b6c4c0506b23d38679",
+      "skillMdRawMatch": true,
+      "webUploadPass": true,
+      "webReloadReadBackPass": true,
+      "projectionContract": "catalog/web-projection-contracts/verify-data-access-performance.json"
+    },
+    {
+      "skillId": "investigate-datadog-logs",
+      "sourcePath": "skills/investigate-datadog-logs",
+      "webSkillId": "6aaa59c825a08191af6cb1186ad6ff45",
+      "sourceZipSha256": "1ad8be27c65ae3953cacf8fc577c2476dd306985e94110fa1c31024411844869",
+      "sourceContentSha256": "7fd6b4d429ef30ba8f5466213a21828b70bfd532c73f0234cf6b73f33f9ef043",
+      "installedExportZipSha256": "0e9f7a44aad634f0daaa35f558c6476ff8d866d55f86bd3d85d40a185a4afad7",
+      "installedExportContentSha256": "cf5b2687c29494718b5ebaa885fdd205dcaa6388e6e86ede2fda4d6f6ce34996",
+      "skillMdRawMatch": true,
+      "webUploadPass": true,
+      "webReloadReadBackPass": true,
+      "projectionContract": "catalog/web-projection-contracts/investigate-datadog-logs.json"
+    },
+    {
+      "skillId": "manage-notion-ai-memory",
+      "sourcePath": "skills/manage-notion-ai-memory",
+      "webSkillId": "6aaa5a02a79c81919e977ddf3957e319",
+      "sourceZipSha256": "bc09966e4e24da3958fda2f32ef96511afffd5dc1952b1950cac6f1ee668c82b",
+      "sourceContentSha256": "7469047b9e259851af3a6cb90ce20db65d6a72d78ea3f0550d9fd29bf02984b8",
+      "installedExportZipSha256": "a5ac28dbd93fd807232f6f1435f6d542c20077ab75ca3ced778b713bb87d4774",
+      "installedExportContentSha256": "4067611912cf01b8c0912e16724ec3ec90b0015ad34b8559ecb418982c301560",
+      "skillMdRawMatch": true,
+      "referencesRawMatch": true,
+      "webUploadPass": true,
+      "webReloadReadBackPass": true,
+      "projectionContract": "catalog/web-projection-contracts/manage-notion-ai-memory.json"
+    }
+  ],
+  "verifyDataAccessPerformance": {
+    "harness": "scripts/measure-sqlite-nplus.py",
+    "scope": "Synthetic deterministic SQLite harness; not a production workload benchmark",
+    "environment": {
+      "python": "3.13.15",
+      "sqlite": "3.50.4",
+      "database": "SQLite in-memory"
+    },
+    "arrange": {
+      "accountsSeeded": 1000,
+      "holdingsPerAccount": 3,
+      "queryCounterRegisteredAfterSeed": true,
+      "warmUpExcluded": true
+    },
+    "measurements": [
+      {
+        "mode": "n-plus-one",
+        "rows": 10,
+        "samples": 5,
+        "queryCount": 11,
+        "elapsedMeanMs": 0.0546,
+        "elapsedMinMs": 0.0383,
+        "elapsedMaxMs": 0.1057
+      },
+      {
+        "mode": "single-join",
+        "rows": 10,
+        "samples": 5,
+        "queryCount": 1,
+        "elapsedMeanMs": 0.04716,
+        "elapsedMinMs": 0.0366,
+        "elapsedMaxMs": 0.0613
+      },
+      {
+        "mode": "n-plus-one",
+        "rows": 100,
+        "samples": 5,
+        "queryCount": 101,
+        "elapsedMeanMs": 0.38452,
+        "elapsedMinMs": 0.3469,
+        "elapsedMaxMs": 0.4471
+      },
+      {
+        "mode": "single-join",
+        "rows": 100,
+        "samples": 5,
+        "queryCount": 1,
+        "elapsedMeanMs": 0.1983,
+        "elapsedMinMs": 0.1955,
+        "elapsedMaxMs": 0.201
+      },
+      {
+        "mode": "n-plus-one",
+        "rows": 500,
+        "samples": 5,
+        "queryCount": 501,
+        "elapsedMeanMs": 1.5944,
+        "elapsedMinMs": 1.5792,
+        "elapsedMaxMs": 1.6293
+      },
+      {
+        "mode": "single-join",
+        "rows": 500,
+        "samples": 5,
+        "queryCount": 1,
+        "elapsedMeanMs": 1.06286,
+        "elapsedMinMs": 0.8928,
+        "elapsedMaxMs": 1.5891
+      }
+    ],
+    "returnedDataEquivalent": true,
+    "nPlusOneObserved": true,
+    "singleJoinBound": 1,
+    "elapsedTimeUsedAsCiThreshold": false
+  },
+  "investigateDatadogLogs": {
+    "authorizedConnector": "Datadog Preview",
+    "timeWindow": {
+      "from": "now-4h",
+      "to": "now"
+    },
+    "traceId": "3373308583169010654",
+    "logQuery": "service:securities env:stage trace_id:3373308583169010654",
+    "logStatusCounts": {
+      "info": 14679,
+      "warn": 93,
+      "error": 93
+    },
+    "spanAggregateQuery": "trace_id:3373308583169010654",
+    "selectedServiceSpanAggregates": [
+      {
+        "service": "transactions-job-http-client",
+        "spanCount": 1623,
+        "averageDurationNs": 5579067264.756623,
+        "maximumDurationNs": 100013264700
+      },
+      {
+        "service": "securities",
+        "spanCount": 1400,
+        "averageDurationNs": 3676961.4285714286,
+        "maximumDurationNs": 68468500
+      },
+      {
+        "service": "securities-postgres",
+        "spanCount": 717,
+        "averageDurationNs": 1557195.3974895398,
+        "maximumDurationNs": 8517000
+      }
+    ],
+    "correlatedPath": [
+      "transactions-job-eventbus",
+      "transactions-job",
+      "transactions-job-http-client",
+      "securities",
+      "securities-postgres"
+    ],
+    "rootTraceDurationMs": 26772.6024,
+    "correlationPass": true,
+    "notes": "The same trace ID was observed in stage securities logs and APM spans. Raw account identifiers and full production payloads are intentionally not persisted in this Consumer evidence."
+  },
+  "manageNotionAiMemory": {
+    "workspaceId": "cdbc0f1c-e7df-815f-b13b-000357de46d6",
+    "workspaceName": "蔡 秉軒的空間",
+    "handoffsDataSource": "collection://9d05a43c-f344-4b35-8a00-8377c27dab53",
+    "changesDataSource": "collection://173baa41-8b87-4069-b774-e22f16409d09",
+    "taskKey": "jira:SYP-160",
+    "mainHandoffPageId": "3ddc0f1c-e7df-81c4-8c38-fefa9340e26a",
+    "changePageId": "3ddc0f1c-e7df-8152-b775-d09ef33d49e8",
+    "uniqueTaskKeyCount": 1,
+    "workspaceAndSchemaValidated": true,
+    "initialWriteReadBackPass": true,
+    "resumeReadPass": true,
+    "fieldLevelChangeWritePass": true,
+    "mainMergeReadBackPass": true,
+    "changeMarkedMerged": true,
+    "lifecycle": "Active",
+    "workState": "Running"
+  },
+  "releaseNegative": {
+    "allThreeBlocked": true,
+    "forReleaseExitCode": 1,
+    "reason": "Release blocked: central authority is an unmerged candidate.",
+    "productionClaimMade": false
+  },
+  "boundaries": {
+    "syp224BlockedBy": "SYP-159",
+    "workWithJiraInstalled": false,
+    "sourceMigrationChanged": false,
+    "skillsOutsideSyp222Installed": false
+  }
+}

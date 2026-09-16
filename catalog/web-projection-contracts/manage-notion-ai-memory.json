@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "host": "chatgpt-web-work",
+  "skillId": "manage-notion-ai-memory",
+  "historyAuthority": "git-commit-and-central-lock",
+  "uiVersionHistoryRequired": false,
+  "projections": [
+    {
+      "name": "candidate-syp-222",
+      "centralCommit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+      "sourceCommit": "e3c8f3d9eb6676eda904c2b14f5e5f4b64c80df6",
+      "uploadArtifactZipSha256": "bc09966e4e24da3958fda2f32ef96511afffd5dc1952b1950cac6f1ee668c82b",
+      "installedExportZipSha256": "a5ac28dbd93fd807232f6f1435f6d542c20077ab75ca3ced778b713bb87d4774",
+      "installedExportContentSha256": "4067611912cf01b8c0912e16724ec3ec90b0015ad34b8559ecb418982c301560",
+      "installedFiles": [
+        {
+          "path": "SKILL.md",
+          "bytes": 7075,
+          "sha256": "c5fb4f782ee688ee33959df0161ff0102c57c0b097ed0c84f854a96b27e640ed"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 545,
+          "sha256": "417109471fcde1e112f5204e16735e72e4eaa0fc654fe1e394007bd43645f50f"
+        },
+        {
+          "path": "assets/icon.svg",
+          "bytes": 667,
+          "sha256": "9be88f8dd4c5e658961515c71389eafd45142ffa68bcae58e8dcff57d178ed91"
+        },
+        {
+          "path": "references/handoff-operations.md",
+          "bytes": 8320,
+          "sha256": "d2da86460a8ea150d3a5e38874867c02384ed37b90e3a8b146e2a4fcca553439"
+        },
+        {
+          "path": "references/memory-operations.md",
+          "bytes": 5212,
+          "sha256": "91dc5e8e215480772e2554b1e139d7a063d1b0b91b8410d8e2d37c3b40c0f692"
+        },
+        {
+          "path": "references/notion-memory-contract.json",
+          "bytes": 5726,
+          "sha256": "d91521e3e065a3243a987f899f31241846fb0921e8ff01385881a9665271f11b"
+        }
+      ]
+    }
+  ]
+}

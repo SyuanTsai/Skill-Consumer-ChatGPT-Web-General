@@ -36,8 +36,8 @@
   },
   "webAcceptance": {
     "plan-production-change": "single-pilot-gate-passed-git-authoritative-rollback-verified",
-    "verify-data-access-performance": "not-yet-web-validated",
-    "investigate-datadog-logs": "not-yet-web-validated",
-    "manage-notion-ai-memory": "not-yet-web-validated"
+    "verify-data-access-performance": "candidate-web-projection-and-n-plus-one-evidence-validated",
+    "investigate-datadog-logs": "candidate-web-projection-and-live-telemetry-evidence-validated",
+    "manage-notion-ai-memory": "candidate-web-projection-and-handoff-resume-evidence-validated"
   }
 }
