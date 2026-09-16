@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "issue": "SYP-166",
   "recordedAt": "2026-09-16T16:01:04+08:00",
+  "amendedAt": "2026-09-16T16:44:04+08:00",
   "scope": {
     "consumer": "Skill-Consumer-ChatGPT-Web-General",
     "skillId": "plan-production-change",
@@ -31,7 +32,21 @@
       "pushPass": true,
       "fetchReadBackPass": true,
       "githubApiReadBackPass": true,
-      "readBackAt": "2026-09-16T16:18:36+08:00"
+      "readBackAt": "2026-09-16T16:18:36+08:00",
+      "gateCorrectionClosure": {
+        "commit": "07dd1dd12de09c13dc86e0f5b42476352bc1ac71",
+        "tree": "530add2e3b3f16c2539120f5e170d481bb428bfa",
+        "localHead": "07dd1dd12de09c13dc86e0f5b42476352bc1ac71",
+        "fetchedHead": "07dd1dd12de09c13dc86e0f5b42476352bc1ac71",
+        "remoteTrackingHead": "07dd1dd12de09c13dc86e0f5b42476352bc1ac71",
+        "githubRefHead": "07dd1dd12de09c13dc86e0f5b42476352bc1ac71",
+        "ahead": 0,
+        "behind": 0,
+        "pushPass": true,
+        "fetchReadBackPass": true,
+        "remoteRefReadBackPass": true,
+        "readBackAt": "2026-09-16T16:41:00+08:00"
+      }
     },
     "repositories": [
       {
@@ -430,7 +445,7 @@
   "jiraReadBack": {
     "SYP-160": {
       "status": "In Progress",
-      "commentId": "10900",
+      "commentId": "10910",
       "readBack": true
     },
     "SYP-161": {
@@ -450,12 +465,12 @@
     },
     "SYP-165": {
       "status": "In Progress",
-      "commentId": "10901",
+      "commentId": "10908",
       "readBack": true
     },
     "SYP-166": {
-      "status": "In Progress",
-      "commentId": "10899",
+      "status": "Done",
+      "commentId": "10909",
       "readBack": true
     },
     "SYP-221": {
@@ -481,6 +496,7 @@
   },
   "gate": {
     "decisionAt": "2026-09-16T16:33:33+08:00",
+    "jiraReadBackAt": "2026-09-16T16:43:42+08:00",
     "status": "passed-single-pilot-sharing-gate",
     "passed": true,
     "reason": "The candidate update, reload/read-back, core flow and negative cases passed. The corrected rollback used the production Lock and exact prior Git source package, then reload/export restored the production SKILL.md with a complete projection receipt. Git and the central Lock remain the only version-history authority.",
