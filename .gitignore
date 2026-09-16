@@ -1,0 +1,6 @@
+.agents/
+.codex/
+*.zip
+*.skill
+**/SKILL.md
+outputs/

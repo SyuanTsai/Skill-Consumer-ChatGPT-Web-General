@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "publishable": false,
+  "authority": {
+    "repository": "https://github.com/SyuanTsai/SyuanTsai-AI-Instructions.git",
+    "commit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+    "merged": false,
+    "catalogSha256": "a8e5f65c63a80152e6b6b14e5d3f3b1e4a01637ecabbb7ef3ede1850d6f503bb",
+    "sourcePinsSha256": "85653d70c87c22f8333091361531d5a2f1843d7a3c878ac5a1b72abe60f2a221",
+    "lockSha256": "831166929de793a55a40d9b5388b52857a7f9f8d89f7cec6e23942b742fc3b28"
+  },
+  "selection": {
+    "skillId": "plan-production-change",
+    "webSkillId": "6aa9f3522254819192e2c2b21d3f80c4",
+    "host": "chatgpt-web-work",
+    "installation": "manual-upload"
+  },
+  "evidence": {
+    "sourceInputZipSha256": "6d54249d464a64116570b997409839bbc96ee56be60d1c258375269a5c24143a",
+    "installedExportZipSha256": "7cd7345dbf9c34575ebd9704d03f3347f713a142be0d8b3eafb141fa134bcf80",
+    "webConversation": "https://chatgpt.com/c/6aa9f4ba-d3f8-83e9-af92-1d9d23753a44"
+  }
+}
