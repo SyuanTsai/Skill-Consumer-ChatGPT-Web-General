@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "issue": "SYP-222",
+  "skillId": "verify-data-access-performance",
+  "recordedAt": "2026-09-16T17:00:48+08:00",
+  "historyAuthority": "git-commit-and-central-lock",
+  "authority": {
+    "centralCandidateCommit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+    "sourceCommit": "e3c8f3d9eb6676eda904c2b14f5e5f4b64c80df6",
+    "candidateOnly": true,
+    "merged": false,
+    "productionClaimAllowed": false
+  },
+  "webReceipt": {
+    "webSkillId": "6aaa594f35fc8191b8085fd868c2bf31",
+    "sourceZipSha256": "d2c14b76820b8722cafe6966426accd428de5fa1a19fa28faed941d33da45af5",
+    "sourceContentSha256": "23c4d2eda7d1b11e2180a8f085fa44103fcc3f9a136c3b0e5a776efece3ce045",
+    "installedExportZipSha256": "a3e7611f48258af2c0db5162cfcd295f95c65ea2abc58d3c5689903698c04e5b",
+    "installedExportContentSha256": "d901264e2d867cbc31f07b4f68f8b00c735368b1099e53b6c4c0506b23d38679",
+    "skillMdRawMatch": true,
+    "reloadReadBackPass": true,
+    "projectionContractMatch": true
+  },
+  "measurement": {
+    "harness": "scripts/measure-sqlite-nplus.py",
+    "scope": "Synthetic deterministic SQLite harness; not a production workload benchmark",
+    "environment": {
+      "python": "3.13.15",
+      "sqlite": "3.50.4",
+      "database": "SQLite in-memory"
+    },
+    "accountsSeeded": 1000,
+    "holdingsPerAccount": 3,
+    "queryCounterRegisteredAfterSeed": true,
+    "warmUpExcluded": true,
+    "samplesPerCase": 5,
+    "queryCounts": {
+      "nPlusOne": {
+        "10": 11,
+        "100": 101,
+        "500": 501
+      },
+      "singleJoin": {
+        "10": 1,
+        "100": 1,
+        "500": 1
+      }
+    },
+    "elapsedMeanMinMaxMs": {
+      "nPlusOne10": [0.0546, 0.0383, 0.1057],
+      "singleJoin10": [0.04716, 0.0366, 0.0613],
+      "nPlusOne100": [0.38452, 0.3469, 0.4471],
+      "singleJoin100": [0.1983, 0.1955, 0.201],
+      "nPlusOne500": [1.5944, 1.5792, 1.6293],
+      "singleJoin500": [1.06286, 0.8928, 1.5891]
+    },
+    "returnedDataEquivalent": true,
+    "elapsedTimeUsedAsCiThreshold": false
+  },
+  "releaseNegative": {
+    "blocked": true,
+    "reason": "Release blocked: central authority is an unmerged candidate."
+  }
+}
