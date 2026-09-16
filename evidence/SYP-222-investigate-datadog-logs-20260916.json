@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "issue": "SYP-222",
+  "skillId": "investigate-datadog-logs",
+  "recordedAt": "2026-09-16T17:00:48+08:00",
+  "historyAuthority": "git-commit-and-central-lock",
+  "authority": {
+    "centralCandidateCommit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+    "sourceCommit": "e3c8f3d9eb6676eda904c2b14f5e5f4b64c80df6",
+    "candidateOnly": true,
+    "merged": false,
+    "productionClaimAllowed": false
+  },
+  "webReceipt": {
+    "webSkillId": "6aaa59c825a08191af6cb1186ad6ff45",
+    "sourceZipSha256": "1ad8be27c65ae3953cacf8fc577c2476dd306985e94110fa1c31024411844869",
+    "sourceContentSha256": "7fd6b4d429ef30ba8f5466213a21828b70bfd532c73f0234cf6b73f33f9ef043",
+    "installedExportZipSha256": "0e9f7a44aad634f0daaa35f558c6476ff8d866d55f86bd3d85d40a185a4afad7",
+    "installedExportContentSha256": "cf5b2687c29494718b5ebaa885fdd205dcaa6388e6e86ede2fda4d6f6ce34996",
+    "skillMdRawMatch": true,
+    "reloadReadBackPass": true,
+    "projectionContractMatch": true
+  },
+  "telemetry": {
+    "authorizedConnector": "Datadog Preview",
+    "timeWindow": {
+      "from": "now-4h",
+      "to": "now"
+    },
+    "traceId": "3373308583169010654",
+    "logQuery": "service:securities env:stage trace_id:3373308583169010654",
+    "logStatusCounts": {
+      "info": 14679,
+      "warn": 93,
+      "error": 93
+    },
+    "spanAggregateQuery": "trace_id:3373308583169010654",
+    "selectedServiceSpanAggregates": [
+      {
+        "service": "transactions-job-http-client",
+        "spanCount": 1623,
+        "averageDurationNs": 5579067264.756623,
+        "maximumDurationNs": 100013264700
+      },
+      {
+        "service": "securities",
+        "spanCount": 1400,
+        "averageDurationNs": 3676961.4285714286,
+        "maximumDurationNs": 68468500
+      },
+      {
+        "service": "securities-postgres",
+        "spanCount": 717,
+        "averageDurationNs": 1557195.3974895398,
+        "maximumDurationNs": 8517000
+      }
+    ],
+    "correlatedPath": [
+      "transactions-job-eventbus",
+      "transactions-job",
+      "transactions-job-http-client",
+      "securities",
+      "securities-postgres"
+    ],
+    "rootTraceDurationMs": 26772.6024,
+    "correlationPass": true,
+    "rawIdentifiersPersisted": false,
+    "fullPayloadsPersisted": false
+  },
+  "releaseNegative": {
+    "blocked": true,
+    "reason": "Release blocked: central authority is an unmerged candidate."
+  }
+}
