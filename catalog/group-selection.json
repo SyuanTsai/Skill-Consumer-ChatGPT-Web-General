@@ -35,7 +35,7 @@
     "sourceRevisionResolution": "central-lock-only"
   },
   "webAcceptance": {
-    "plan-production-change": "single-pilot-gate-blocked-projection-and-rollback-mismatch",
+    "plan-production-change": "single-pilot-gate-passed-git-authoritative-rollback-verified",
     "verify-data-access-performance": "not-yet-web-validated",
     "investigate-datadog-logs": "not-yet-web-validated",
     "manage-notion-ai-memory": "not-yet-web-validated"

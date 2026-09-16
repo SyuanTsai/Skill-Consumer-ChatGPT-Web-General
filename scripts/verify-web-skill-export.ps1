@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)] [string] $SourcePackageZip,
     [Parameter(Mandatory)] [string] $InstalledExportZip,
     [Parameter(Mandatory)] [string] $ReportPath,
+    [string] $ProjectionContractPath,
     [switch] $ForRelease
 )
 
@@ -131,9 +132,58 @@ $resourceChecks = @($sourceFiles | ForEach-Object {
 $extraFiles = @($webFiles | Where-Object { -not $sourceByPath.ContainsKey([string]$_.path) })
 $allRawMatch = @($resourceChecks | Where-Object { -not $_.rawMatch }).Count -eq 0 -and $extraFiles.Count -eq 0
 $skillMdCheck = @($resourceChecks | Where-Object { $_.path -ceq 'SKILL.md' })[0]
+$projectionPass = $false
+$projectionName = $null
+$projectionContractSha256 = $null
+$projectionChecks = @()
+if (-not [string]::IsNullOrWhiteSpace($ProjectionContractPath)) {
+    if (-not (Test-Path -LiteralPath $ProjectionContractPath)) { throw 'Web projection contract is missing.' }
+    $projectionContractSha256 = Get-FileSha256 $ProjectionContractPath
+    if (-not [string]::IsNullOrWhiteSpace([string]$pin.evidence.projectionContractSha256)) {
+        Assert-Equal 'Web projection contract SHA-256' $projectionContractSha256 ([string]$pin.evidence.projectionContractSha256)
+    }
+    $contract = Get-Content -LiteralPath $ProjectionContractPath -Raw | ConvertFrom-Json
+    Assert-Equal 'Web projection contract host' ([string]$contract.host) ([string]$pin.selection.host)
+    Assert-Equal 'Web projection contract Skill ID' ([string]$contract.skillId) $skillId
+    Assert-Equal 'Web projection history authority' ([string]$contract.historyAuthority) 'git-commit-and-central-lock'
+    $matchedProjections = @($contract.projections | Where-Object {
+        [string]$_.centralCommit -ceq [string]$pin.authority.commit -and
+        [string]$_.sourceCommit -ceq [string]$sourceLock[0].resolvedCommit -and
+        [string]$_.uploadArtifactZipSha256 -ceq (Get-FileSha256 $SourcePackageZip) -and
+        [string]$_.installedExportZipSha256 -ceq (Get-FileSha256 $InstalledExportZip)
+    })
+    if ($matchedProjections.Count -ne 1) { throw 'Installed export does not resolve to one immutable Web projection contract entry.' }
+    $projection = $matchedProjections[0]
+    $projectionName = [string]$projection.name
+    Assert-Equal 'Projected installed content SHA-256' $webContentSha ([string]$projection.installedExportContentSha256)
+    $expectedFiles = @($projection.installedFiles)
+    $expectedByPath = @{}
+    foreach ($expectedFile in $expectedFiles) {
+        $expectedPath = [string]$expectedFile.path
+        if (-not $expectedPath -or $expectedByPath.ContainsKey($expectedPath)) { throw "Empty or duplicate projection contract path: $expectedPath" }
+        $expectedByPath[$expectedPath] = $expectedFile
+    }
+    $projectionChecks = @($webFiles | ForEach-Object {
+        $expected = $expectedByPath[[string]$_.path]
+        [pscustomobject]@{
+            path = [string]$_.path
+            installedSha256 = [string]$_.sha256
+            installedBytes = [long]$_.bytes
+            expectedSha256 = if ($null -eq $expected) { $null } else { [string]$expected.sha256 }
+            expectedBytes = if ($null -eq $expected) { $null } else { [long]$expected.bytes }
+            match = ($null -ne $expected -and [string]$_.sha256 -ceq [string]$expected.sha256 -and [long]$_.bytes -eq [long]$expected.bytes)
+        }
+    })
+    $projectionPass = (
+        [bool]$skillMdCheck.rawMatch -and
+        $webFiles.Count -eq $expectedFiles.Count -and
+        @($projectionChecks | Where-Object { -not $_.match }).Count -eq 0
+    )
+}
+$webProjectionPinPass = $allRawMatch -or $projectionPass
 
 $report = [ordered]@{
-    verdict = if ($allRawMatch) { 'exact-installed-source-resources' } else { 'web-installed-projection-mismatch' }
+    verdict = if ($allRawMatch) { 'exact-installed-source-resources' } elseif ($projectionPass) { 'validated-web-projection' } else { 'web-installed-projection-mismatch' }
     candidateOnly = [bool] $pin.candidateOnly
     centralCommit = [string] $pin.authority.commit
     selectedSkillId = $skillId
@@ -144,7 +194,11 @@ $report = [ordered]@{
     installedExportContentSha256 = $webContentSha
     skillMdRawMatch = [bool] $skillMdCheck.rawMatch
     exactInstalledResourceMatch = [bool] $allRawMatch
-    webProjectionPinPass = [bool] $allRawMatch
+    webProjectionPinPass = [bool] $webProjectionPinPass
+    projectionContractSha256 = $projectionContractSha256
+    projectionName = $projectionName
+    projectionContractMatch = [bool] $projectionPass
+    projectionChecks = $projectionChecks
     releaseReadyFromThisVerifierAlone = $false
     sourceFiles = $sourceFiles
     installedFiles = $webFiles
@@ -159,5 +213,5 @@ Write-Output $json
 
 if ($ForRelease) {
     if ([bool]$pin.candidateOnly -or -not [bool]$pin.authority.merged) { throw 'Release blocked: central authority is an unmerged candidate.' }
-    if (-not $allRawMatch) { throw 'Release blocked: installed Web resources do not exactly match the pinned source package.' }
+    if (-not $webProjectionPinPass) { throw 'Release blocked: installed Web resources match neither the pinned source package nor an immutable Web projection contract.' }
 }

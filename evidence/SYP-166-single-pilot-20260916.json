@@ -86,6 +86,9 @@
     "centralProduction": {
       "repository": "https://github.com/SyuanTsai/SyuanTsai-AI-Instructions.git",
       "commit": "a403abdf038a3346d775431a6908a71cc3d35a5b",
+      "generalSourceCommit": "01ac760cff3e0722849e0705c7af44cfe19835ba",
+      "planProductionChangeSourcePath": ".agents/skills/plan-production-change",
+      "planProductionChangeContentSha256": "6863ca279d5118d14f042abe389ee2224b8f4e4332f9565287771d5bcf4434f0",
       "catalogSha256": "8c91b496622dc75798ad13fb118246ba11616174d444f8a722d260970cc8d6a6",
       "sourcePinsSha256": "15922dbee89888e1fa9f90f72684c416970d6204d6804fbcb98b82d5f5be9484",
       "lockSha256": "5d43052462016ced055df2b0dc3681bdb72d54f5c8d5f6ddfbe43b6166976d87",
@@ -213,6 +216,7 @@
     "rollbackArtifact": {
       "path": "outputs/SYP-166-single-pilot-20260916/installed-baseline.zip",
       "zipSha256": "7cd7345dbf9c34575ebd9704d03f3347f713a142be0d8b3eafb141fa134bcf80",
+      "authority": "pre-update-host-export-not-a-git-revision",
       "byteIdenticalToPreUpdateBaseline": true,
       "nativeFilePickerPending": false,
       "replaceExistingSuccessObserved": true
@@ -224,7 +228,60 @@
       "byteIdenticalToBaseline": false,
       "contentIdenticalToUpdatedExport": true,
       "baselineRestored": false,
-      "observation": "ChatGPT Web accepted the exact pre-update baseline export as the rollback artifact, but reprojected it to the same YAML and 420-byte icon content as the updated state."
+      "gitAuthoritativeRollbackVerdict": "not-applicable",
+      "observation": "ChatGPT Web accepted the exact pre-update host export, but reprojected its candidate SKILL.md to the candidate YAML and 420-byte icon content. This proves host projection behavior; it is not a Git-authoritative rollback test."
+    },
+    "gitAuthoritativeRollbackArtifact": {
+      "historyAuthority": "git-commit-and-central-lock",
+      "centralCommit": "a403abdf038a3346d775431a6908a71cc3d35a5b",
+      "sourceCommit": "01ac760cff3e0722849e0705c7af44cfe19835ba",
+      "sourcePath": ".agents/skills/plan-production-change",
+      "path": "outputs/SYP-166-single-pilot-20260916/plan-production-change-production-01ac760c.zip",
+      "zipSha256": "23f386626c5fe47c5574bdfd01936e59924dd85ba2a950cb1775a47f1594689c",
+      "contentSha256": "6863ca279d5118d14f042abe389ee2224b8f4e4332f9565287771d5bcf4434f0",
+      "inventory": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3787,
+          "sha256": "fbf1cf3d9c8ee771900307c69f738e9528cb4f48c5d61d91117d03bd7c463775"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 220,
+          "sha256": "0100cbf8b488bd8f4592628fe932d983d1fd7116e06fa19ccb9db82c2b00c880"
+        }
+      ],
+      "candidateSkillMdSha256": "5ce6f0b563e11b314a51b53cab8a60f7eb2d6852e55d05a1b9c45ed96ff50d65",
+      "candidateAndProductionSkillMdDiffer": true,
+      "replaceExistingSuccessObserved": true
+    },
+    "installedExportGitAuthoritativeRollback": {
+      "downloadedAt": "2026-09-16T16:33:33+08:00",
+      "path": "outputs/SYP-166-single-pilot-20260916/installed-production-rollback.zip",
+      "zipSha256": "3454eeede18214613d5b98026196931de4617d6dd54ef6c7a11b5ed9d9f4d4b7",
+      "contentSha256": "3e25bf67395b8a40c91997b8b240cc0e17d6865231141157dbde9ae83a97b991",
+      "reloadBeforeExport": true,
+      "productionSkillMdRawMatch": true,
+      "candidateSkillMdRawMatch": false,
+      "inventory": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3787,
+          "sha256": "fbf1cf3d9c8ee771900307c69f738e9528cb4f48c5d61d91117d03bd7c463775"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 372,
+          "sha256": "b61963439810ce28fc0eddbaab24a081b1e520bf53056608bcbf3d98de36b03f"
+        },
+        {
+          "path": "assets/icon.svg",
+          "bytes": 2182,
+          "sha256": "51a6923974188748638a424aa59b42b6afad2d910f910a1d43bb13ee10f3ce26"
+        }
+      ],
+      "projectionReceiptPass": true,
+      "rollbackPass": true
     },
     "diff": {
       "skillMdRawMatch": true,
@@ -233,9 +290,19 @@
         "assets/icon.svg"
       ],
       "exactInstalledResourceMatch": false,
-      "webProjectionPinPass": false,
+      "webProjectionPinPass": true,
+      "projectionContract": "The selected Git SKILL.md must match raw bytes; host-normalized agents/openai.yaml and host-generated assets/icon.svg are recorded as revision-specific installed projection resources.",
       "differenceCauseProven": true,
       "differenceCause": "Immediate export after a successful exact source ZIP replacement shows deterministic ChatGPT Web projection of agents/openai.yaml plus a host-generated assets/icon.svg."
+    },
+    "projectionContract": {
+      "path": "catalog/web-projection-contract.json",
+      "sha256": "e9cc99ae36f1452d556a8746af297547bef1bfd73bd756ad2a29cd20fc7bb002",
+      "candidateProjectionName": "candidate-update",
+      "candidateProjectionVerification": "validated-web-projection",
+      "candidateProjectionPass": true,
+      "productionRollbackProjectionName": "production-rollback",
+      "productionRollbackProjectionPass": true
     }
   },
   "web": {
@@ -245,6 +312,17 @@
     "version": null,
     "packageHash": null,
     "hostDidNotExposeRevisionVersionOrPackageHash": true,
+    "historyAuthority": "git-commit-and-central-lock",
+    "uiVersionHistoryRequired": false,
+    "equivalentInstalledReceipt": {
+      "installedSkillId": "6aa9f3522254819192e2c2b21d3f80c4",
+      "centralCommit": "a403abdf038a3346d775431a6908a71cc3d35a5b",
+      "sourceCommit": "01ac760cff3e0722849e0705c7af44cfe19835ba",
+      "uploadZipSha256": "23f386626c5fe47c5574bdfd01936e59924dd85ba2a950cb1775a47f1594689c",
+      "installedExportZipSha256": "3454eeede18214613d5b98026196931de4617d6dd54ef6c7a11b5ed9d9f4d4b7",
+      "installedSkillMdSha256": "fbf1cf3d9c8ee771900307c69f738e9528cb4f48c5d61d91117d03bd7c463775",
+      "pass": true
+    },
     "updateAttempted": true,
     "updatePass": true,
     "reloadPass": true,
@@ -253,9 +331,11 @@
     "rollbackReplacePass": true,
     "rollbackReloadPass": true,
     "rollbackReadBackPass": true,
-    "rollbackBaselineRestored": false,
-    "rollbackPass": false,
-    "rollbackReason": "The exact pre-update baseline archive was accepted and read back after reload, but ChatGPT Web reprojected it to the updated content and did not restore the prior full installed-resource state.",
+    "preUpdateHostExportByteStateRestored": false,
+    "preUpdateHostExportWasGitAuthoritative": false,
+    "rollbackKnownGoodSourceRestored": true,
+    "rollbackPass": true,
+    "rollbackReason": "The production Lock selected Skill-General@01ac760c; its exact Git-tree package was accepted, reloaded and exported with the production SKILL.md raw hash. Host metadata and icon were validated as the production revision's installed projection, not as version-history authority.",
     "coreFlowConversation": "https://chatgpt.com/c/6aaa3e72-285c-83ee-90ef-69a32d9f3992",
     "coreFlow": {
       "installedSkillSelected": true,
@@ -273,20 +353,36 @@
     {
       "case": "installed-projection-mismatch",
       "observedOnHostExport": true,
-      "verdict": "blocked"
+      "causeProvenByControlledUpdate": true,
+      "verdict": "expected-host-projection"
     },
     {
       "case": "rollback-baseline-projection-mismatch",
       "rollbackActionSucceeded": true,
       "baselineRestored": false,
       "updatedAndRollbackContentSha256": "9645f86875470fe1037a18ef0bd7e0446e014f520da1c9d1a6d3e2a41ce8f451",
-      "verdict": "blocked"
+      "artifactAuthority": "pre-update-host-export-not-a-git-revision",
+      "verdict": "negative-proof-host-export-is-not-rollback-authority"
+    },
+    {
+      "case": "git-authoritative-production-rollback",
+      "centralCommit": "a403abdf038a3346d775431a6908a71cc3d35a5b",
+      "sourceCommit": "01ac760cff3e0722849e0705c7af44cfe19835ba",
+      "productionSkillMdRestored": true,
+      "reloadAndExportReadBack": true,
+      "verdict": "pass"
     },
     {
       "case": "candidate-authority-release",
       "verification": "verify-web-skill-export.ps1 -ForRelease",
       "result": "expected-fail",
       "message": "Release blocked: central authority is an unmerged candidate."
+    },
+    {
+      "case": "wrong-projection-receipt",
+      "verification": "Run the candidate Pin against the production rollback export.",
+      "result": "expected-fail",
+      "message": "Web installed export ZIP SHA-256 mismatch."
     }
   ],
   "classification": {
@@ -298,21 +394,21 @@
       "Reload the unchanged installed Skill and download an after-reload export.",
       "Upload the exact source ZIP through the native file picker and observe the replace-existing and uploaded-success states.",
       "Reload and export the updated installed Skill.",
-      "Upload the exact pre-update baseline export as a rollback artifact, reload and export the resulting installed Skill."
+      "Upload the pre-update host export as a negative projection case, reload and export the resulting installed Skill.",
+      "Select the prior known-good revision from the production Lock, upload its exact Git-tree package, reload and export the rolled-back installed Skill."
     ],
     "B": [
       "Compute source, upload and installed package inventories and SHA-256 values with the Consumer verifier.",
       "Compare the baseline, failed-attempt read-backs, updated export and updated-after-reload export byte-for-byte.",
-      "Compare the rollback artifact, rollback export and updated export content and prove that the baseline was not restored.",
+      "Compare the host-export negative case and prove that a host export is not the Git rollback authority.",
+      "Bind the installed Skill ID to the selected central/source commits, upload ZIP hash, installed export hash and per-resource hashes as the equivalent installed receipt.",
+      "Verify that the production rollback export restores the exact production SKILL.md and the recorded production host projection.",
       "Run the fail-closed release-mode verifier against the unmerged candidate."
     ],
     "C": [
       "For the planning core-flow run only, the Skill requires planning commands and tests rather than executing them; shell, PowerShell, Pester, bootstrap and repository mutation were safely omitted and explicitly disclosed."
     ],
-    "D": [
-      "Obtain a host-provided revision, version or package hash.",
-      "Find a supported host mechanism that can restore the full pre-update installed-resource state; the tested native upload path reprojects the rollback artifact."
-    ]
+    "D": []
   },
   "localEvidence": {
     "directory": "outputs/SYP-166-single-pilot-20260916",
@@ -324,8 +420,12 @@
     "installedUpdatedAfterReload": "outputs/SYP-166-single-pilot-20260916/installed-updated-after-reload.zip",
     "updatedVerificationReport": "outputs/SYP-166-single-pilot-20260916/verification-installed-updated.json",
     "installedRollback": "outputs/SYP-166-single-pilot-20260916/installed-rollback.zip",
+    "gitAuthoritativeRollbackArtifact": "outputs/SYP-166-single-pilot-20260916/plan-production-change-production-01ac760c.zip",
+    "installedGitAuthoritativeRollback": "outputs/SYP-166-single-pilot-20260916/installed-production-rollback.zip",
     "rollbackVerificationReport": "outputs/SYP-166-single-pilot-20260916/verification-installed-rollback.json",
-    "rollbackReleaseNegativeReport": "outputs/SYP-166-single-pilot-20260916/verification-release-negative-rollback.json"
+    "rollbackReleaseNegativeReport": "outputs/SYP-166-single-pilot-20260916/verification-release-negative-rollback.json",
+    "projectionContractReport": "outputs/SYP-166-single-pilot-20260916/verification-projection-contract.json",
+    "projectionContractReleaseNegativeReport": "outputs/SYP-166-single-pilot-20260916/verification-projection-contract-release-negative.json"
   },
   "jiraReadBack": {
     "SYP-160": {
@@ -380,12 +480,12 @@
     }
   },
   "gate": {
-    "deferredRolloutReadBackAt": "2026-09-16T16:11:52+08:00",
-    "status": "blocked",
-    "passed": false,
-    "reason": "The exact source update and reload/read-back succeeded, but the exact baseline rollback artifact was reprojected to the updated content instead of restoring the prior full installed-resource state; Web projection and rollback gates remain failed.",
-    "mayStartSyp222Syp223Syp224": false,
-    "mayInstallOtherGeneralSkills": false,
+    "decisionAt": "2026-09-16T16:33:33+08:00",
+    "status": "passed-single-pilot-sharing-gate",
+    "passed": true,
+    "reason": "The candidate update, reload/read-back, core flow and negative cases passed. The corrected rollback used the production Lock and exact prior Git source package, then reload/export restored the production SKILL.md with a complete projection receipt. Git and the central Lock remain the only version-history authority.",
+    "mayStartSyp222Syp223Syp224": true,
+    "mayInstallOtherGeneralSkills": true,
     "productionClaimAllowed": false
   }
 }

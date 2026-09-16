@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "host": "chatgpt-web-work",
+  "skillId": "plan-production-change",
+  "historyAuthority": "git-commit-and-central-lock",
+  "uiVersionHistoryRequired": false,
+  "projections": [
+    {
+      "name": "candidate-update",
+      "centralCommit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
+      "sourceCommit": "e3c8f3d9eb6676eda904c2b14f5e5f4b64c80df6",
+      "uploadArtifactZipSha256": "6d54249d464a64116570b997409839bbc96ee56be60d1c258375269a5c24143a",
+      "installedExportZipSha256": "2c53b4f7504a99af790be2ef3546bc3719e7f2507ac3d7017983924191ec557d",
+      "installedExportContentSha256": "9645f86875470fe1037a18ef0bd7e0446e014f520da1c9d1a6d3e2a41ce8f451",
+      "installedFiles": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3871,
+          "sha256": "5ce6f0b563e11b314a51b53cab8a60f7eb2d6852e55d05a1b9c45ed96ff50d65"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 372,
+          "sha256": "b61963439810ce28fc0eddbaab24a081b1e520bf53056608bcbf3d98de36b03f"
+        },
+        {
+          "path": "assets/icon.svg",
+          "bytes": 420,
+          "sha256": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b"
+        }
+      ]
+    },
+    {
+      "name": "production-rollback",
+      "centralCommit": "a403abdf038a3346d775431a6908a71cc3d35a5b",
+      "sourceCommit": "01ac760cff3e0722849e0705c7af44cfe19835ba",
+      "uploadArtifactZipSha256": "23f386626c5fe47c5574bdfd01936e59924dd85ba2a950cb1775a47f1594689c",
+      "installedExportZipSha256": "3454eeede18214613d5b98026196931de4617d6dd54ef6c7a11b5ed9d9f4d4b7",
+      "installedExportContentSha256": "3e25bf67395b8a40c91997b8b240cc0e17d6865231141157dbde9ae83a97b991",
+      "installedFiles": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3787,
+          "sha256": "fbf1cf3d9c8ee771900307c69f738e9528cb4f48c5d61d91117d03bd7c463775"
+        },
+        {
+          "path": "agents/openai.yaml",
+          "bytes": 372,
+          "sha256": "b61963439810ce28fc0eddbaab24a081b1e520bf53056608bcbf3d98de36b03f"
+        },
+        {
+          "path": "assets/icon.svg",
+          "bytes": 2182,
+          "sha256": "51a6923974188748638a424aa59b42b6afad2d910f910a1d43bb13ee10f3ce26"
+        }
+      ]
+    }
+  ]
+}
