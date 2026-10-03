@@ -13,31 +13,14 @@
   ],
   "authority": {
     "repository": "https://github.com/SyuanTsai/SyuanTsai-AI-Instructions.git",
+    "commit": "b632881a827eacea12d46178f89dd0841956915e",
     "catalogPath": "catalog/skills-catalog.json",
     "sourcePinsPath": "catalog/skills-catalog.sources.json",
-    "lockPath": "catalog/skills-catalog-lock.json",
-    "production": {
-      "commit": "a403abdf038a3346d775431a6908a71cc3d35a5b",
-      "state": "current-production-legacy-v1",
-      "canonicalV2Approved": false
-    },
-    "candidate": {
-      "commit": "117fa5c3bfa57afcfa0c5e1cfe3dfcb517e8a002",
-      "state": "unmerged-exploration-only",
-      "merged": false,
-      "approved": false,
-      "mayReplaceProduction": false
-    }
+    "lockPath": "catalog/skills-catalog-lock.json"
   },
   "packageOwnership": {
     "sourcePathPattern": "skills/<skill-id>",
     "consumerMayCopySkillPackage": false,
     "sourceRevisionResolution": "central-lock-only"
-  },
-  "webAcceptance": {
-    "plan-production-change": "installed-projection-mismatch",
-    "verify-data-access-performance": "not-yet-web-validated",
-    "investigate-datadog-logs": "not-yet-web-validated",
-    "manage-notion-ai-memory": "not-yet-web-validated"
   }
 }
