@@ -1,20 +1,21 @@
-# ChatGPT Web Skill Consumer — General
+# ChatGPT Web Skill Consumer: General
 
-This repository maps one-to-one to `Skill-General` and records **Web selection and host-specific validation only for that source repository**. It must not aggregate Skills from `Skill-Code-Collaboration`, `Skill-Knowledge-Content` or `Skill-Atlassian-Ecosystem`. `Skill-General/skills/<id>/**` remains the sole maintained Skill package source. `SyuanTsai-AI-Instructions` Standard, Catalog, source pins and Lock remain the sole source of selection, compatibility, source commits and release policy. This repository contains no `SKILL.md`, source package, copied policy or independently editable source pin.
+This consumer selects four Skills from the General source repository. Skill package content remains maintained in Skill-General; the central merged Catalog and Lock are the authority for source commits, package hashes, and selection policy.
 
-The fixed group allowlist is declared in `catalog/group-selection.json`:
+## Fixed selection and authority
 
-- `plan-production-change`
-- `verify-data-access-performance`
-- `investigate-datadog-logs`
-- `manage-notion-ai-memory`
+The allowlist in catalog/group-selection.json contains plan-production-change, verify-data-access-performance, investigate-datadog-logs, and manage-notion-ai-memory. The selection is pinned to central commit b632881a827eacea12d46178f89dd0841956915e. The builder reads the Catalog, source pins, and Lock from that Git commit and checks the central origin, source repository, source commit, archive hash, and each selected package content hash.
 
-No other Skill may be added implicitly. In particular, `capture-private-course-knowledge`, `review-agent-skills`, Atlassian Skills and Darktide Skills are outside this repository's scope. The group selection also records the immutable central production snapshot separately from the unmerged SYP-221 exploration candidate. Only a later approved, merged central full SHA may be promoted; the candidate never overrides the production Lock.
+Do not add Skills from another source repository to this consumer. A selection change must follow an approved central Catalog and Lock update before this consumer is changed.
 
-The first actual Web install exposed a necessary projection check. ChatGPT Web lists `plan-production-change` as installed under Skill ID `6aa9f3522254819192e2c2b21d3f80c4`, and a [Work plan](https://chatgpt.com/c/6aa9f4ba-d3f8-83e9-af92-1d9d23753a44) selected that ID and read the authorized GitHub repository at fixed refs. A Web download preserved the canonical `SKILL.md` raw SHA-256, but its `agents/openai.yaml` differs from source and its export adds `assets/icon.svg`. The transfer/import/edit steps were not directly observed, so the cause of the difference is unproven. Source package bytes and installed export bytes are **not identical**. A Web-specific validation layer is warranted; merely reading a fixed GitHub ref or looking at the installed UI cannot establish full package Pin consistency.
+## Local package and readback
 
-`catalog/web-selection.candidate.json` references one **local, unmerged** central Catalog/Lock candidate and the observed Web Skill ID. It is an exploratory selection, not a production Pin. Central production remains at its current v1 Lock; SYP-221 must wait for SYP-155–159 source migration, gates and approvals. A publishable selection must be rebuilt from a later approved **merged** central full SHA and the source revisions resolved by that Lock. This repository must not turn `117fa5c` into a release authority.
+Run scripts/build-general-web-packages.ps1 with the central repository checkout, an output directory that does not already exist, and the codeload ZIP whose SHA-256 matches the selected central Lock. The command creates one deterministic upload ZIP and package manifest per Skill, plus a group manifest. Each ZIP is installed into a temporary local filesystem directory using create-new writes. The builder inventories the installed files from disk, compares their bytes and hashes with the pinned source package, writes a deterministic readback ZIP, then removes the temporary install tree.
 
-`scripts/verify-web-skill-export.ps1` audits the local candidate artifacts, source package and downloaded Web export without extracting or maintaining a second Skill file. It recomputes central artifact hashes and the Lock's selected Skill content inventory, then compares every source resource to the installed export. `-ForRelease` fails closed on a candidate-only selection, stale artifact or resource mismatch. The verifier does not replace the central Standard v1 generator, Security Gate, source archive validation or Human Approval.
+The projection contract in catalog/local-projection-contract.json describes this local filesystem roundtrip. The group manifest records liveWebUploadExportVerified as false. A successful local build proves the pinned local package and disk readback; it does not prove a live ChatGPT Web upload, host transformation, UI state, or export. Those host checks require a separate human-mediated Web receipt tied to the same central and source revisions.
 
-Current deployment access is the human ChatGPT Web **Skills → Create → Upload from your computer** path. `@GitHub` provides on-demand fixed-ref repository reads, not a durable Skill update. SYP-165 needs a tested host installer/importer/API, installed-resource integrity receipt or export, reload/compatibility check and rollback signal before an automatic Web Pin proposal or release can be claimed. The workspace-admin GitHub marketplace importer is documented but was not available on the tested Pro account.
+## Historical Web evidence
+
+The earlier single-Skill pilot recorded a supported Web update and Git-authoritative rollback. It also observed that the tested host export transformed agents/openai.yaml and generated an icon. Those SYP-166 and SYP-222 records remain in the historical rollout branch. They do not establish a current live Web upload or replace this consumer's merged-Lock local package check.
+
+The older candidate selection, projection contract, verifier, and pilot records remain in the historical rollout branch. The General group builder does not use those candidate files as release authority.
