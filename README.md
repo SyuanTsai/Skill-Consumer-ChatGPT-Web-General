@@ -18,4 +18,4 @@ The projection contract in catalog/local-projection-contract.json describes this
 
 The earlier single-Skill pilot recorded a supported Web update and Git-authoritative rollback. It also observed that the tested host export transformed agents/openai.yaml and generated an icon. Those SYP-166 and SYP-222 records remain in the historical rollout branch. They do not establish a current live Web upload or replace this consumer's merged-Lock local package check.
 
-The older candidate selection, projection contract, verifier, and pilot records remain in the historical rollout branch. The General group builder does not use those candidate files as release authority.
+catalog/web-selection.candidate.json and scripts/verify-web-skill-export.ps1 remain in this repository as supporting artifacts; they do not provide release authority. The General group builder uses the central merged Catalog and Lock for release authority and reads catalog/local-projection-contract.json for local readback validation.

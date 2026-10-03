@@ -19,6 +19,6 @@
   "evidence": {
     "sourceInputZipSha256": "6d54249d464a64116570b997409839bbc96ee56be60d1c258375269a5c24143a",
     "installedExportZipSha256": "7cd7345dbf9c34575ebd9704d03f3347f713a142be0d8b3eafb141fa134bcf80",
-    "webConversation": "https://chatgpt.com/c/6aa9f4ba-d3f8-83e9-af92-1d9d23753a44"
+    "webConversation": "https://example.test/chatgpt-web-conversation-placeholder"
   }
 }
