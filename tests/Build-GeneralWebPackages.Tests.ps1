@@ -112,7 +112,7 @@ BeforeAll {
         $centralRepository = 'https://github.com/example-org/ai-instructions.git'
         $sourceCommit = '1111111111111111111111111111111111111111'
         $sourceVersion = 'main@11111111'
-        $skillIds = @('plan-production-change', 'verify-data-access-performance', 'investigate-datadog-logs', 'manage-notion-ai-memory')
+        $skillIds = @('plan-production-change', 'verify-data-access-performance', 'investigate-datadog-logs', 'manage-ai-memory')
         $repositoryName = 'skill-general'
         $rootPrefix = "$repositoryName-$sourceCommit/"
         $archiveEntries = [System.Collections.Generic.List[object]]::new()

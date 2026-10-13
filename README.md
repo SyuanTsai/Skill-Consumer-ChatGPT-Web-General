@@ -4,7 +4,7 @@ This consumer selects four Skills from the General source repository. Skill pack
 
 ## Fixed selection and authority
 
-The allowlist in catalog/group-selection.json contains plan-production-change, verify-data-access-performance, investigate-datadog-logs, and manage-notion-ai-memory. The selection is pinned to central commit b632881a827eacea12d46178f89dd0841956915e. The builder reads the Catalog, source pins, and Lock from that Git commit and checks the central origin, source repository, source commit, archive hash, and each selected package content hash.
+The allowlist in catalog/group-selection.json contains plan-production-change, verify-data-access-performance, investigate-datadog-logs, and manage-ai-memory. The selection is pinned to central commit b632881a827eacea12d46178f89dd0841956915e. The builder reads the Catalog, source pins, and Lock from that Git commit and checks the central origin, source repository, source commit, archive hash, and each selected package content hash.
 
 Do not add Skills from another source repository to this consumer. A selection change must follow an approved central Catalog and Lock update before this consumer is changed.
 
