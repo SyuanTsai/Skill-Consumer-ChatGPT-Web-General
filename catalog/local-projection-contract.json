@@ -5,7 +5,7 @@
     "plan-production-change",
     "verify-data-access-performance",
     "investigate-datadog-logs",
-    "manage-notion-ai-memory"
+    "manage-ai-memory"
   ],
   "historyAuthority": "git-commit-and-central-lock",
   "sourceAuthority": "central-lock-only",

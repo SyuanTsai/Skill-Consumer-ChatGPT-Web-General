@@ -400,7 +400,7 @@ if ([string]$contract.upload.root -cne '' -or [string]$contract.upload.inventory
     throw 'Local projection contract does not match the supported General local package and readback semantics.'
 }
 
-$expectedSkillIds = @('plan-production-change','verify-data-access-performance','investigate-datadog-logs','manage-notion-ai-memory')
+$expectedSkillIds = @('plan-production-change','verify-data-access-performance','investigate-datadog-logs','manage-ai-memory')
 $selectionSkillIds = @($selection.allowlistedSkills | ForEach-Object { [string]$_ })
 $contractSkillIds = @($contract.skillIds | ForEach-Object { [string]$_ })
 if ($selectionSkillIds.Count -ne 4 -or $contractSkillIds.Count -ne 4) { throw 'General group selection and contract must each contain exactly four Skills.' }
