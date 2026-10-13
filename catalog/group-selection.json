@@ -13,7 +13,7 @@
   ],
   "authority": {
     "repository": "https://github.com/SyuanTsai/SyuanTsai-AI-Instructions.git",
-    "commit": "b632881a827eacea12d46178f89dd0841956915e",
+    "commit": "c6162bd4ad045d794300af39e70df38ed7460840",
     "catalogPath": "catalog/skills-catalog.json",
     "sourcePinsPath": "catalog/skills-catalog.sources.json",
     "lockPath": "catalog/skills-catalog-lock.json"
